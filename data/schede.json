@@ -1,0 +1,353 @@
+{
+  "percorsi": [
+    {
+      "id": "modulo-0",
+      "nome": "Modulo 0 · Alfabetizzazione",
+      "etichetta": "Prerequisiti e prime lettere",
+      "descrizione": "Spazio guidato per imparare e tracciare le lettere, riconoscere i suoni di base, leggere parole quotidiane e costruire le prime frasi orali.",
+      "colore": "#f59e0b",
+      "icona": "fa-solid fa-spell-check",
+      "schede": [
+        {
+          "giorno": 1,
+          "modulo": 0,
+          "titolo_modulo": "Alfabetizzazione · Lettere e suoni di base",
+          "tipo": "alfabetizzazione",
+          "titolo": "Le vocali: ascolta, riconosci e scrivi",
+          "obiettivo": "Riconoscere le cinque vocali, tracciare correttamente stampato maiuscolo e minuscolo e pronunciare ad alta voce le prime parole.",
+          "tempo": "15 minuti",
+          "dritta_studente": "Ogni parola italiana contiene almeno una vocale (A, E, I, O, U). Prima di scrivere una lettera sul quaderno, pronunciala lentamente ad alta voce.",
+          "esercizi": [
+            {
+              "numero": 1,
+              "categoria": "Impara e scrivi le lettere",
+              "icona": "penna",
+              "consegna": "Osserva le cinque vocali modello. Sul tuo quaderno piccolino (oppure sulle righe di guida della scheda stampata) ricopia lentamente ciascuna coppia di lettere in stampato maiuscolo e minuscolo.",
+              "lettere_tracciato": [
+                { "modello": "A  a", "parola": "albero" },
+                { "modello": "E  e", "parola": "erba" },
+                { "modello": "I  i", "parola": "isola" },
+                { "modello": "O  o", "parola": "onda" },
+                { "modello": "U  u", "parola": "uva" }
+              ],
+              "righe_scrittura": 0,
+              "soluzione": [
+                "Controllare direzione del tratto, chiarezza tra maiuscolo (A, E, I, O, U) e minuscolo (a, e, i, o, u) e spaziatura regolare sul rigo."
+              ],
+              "spiegazione": "Mostrare prima alla LIM il movimento della mano per ciascuna vocale; far pronunciare il suono mentre lo studente scrive."
+            },
+            {
+              "numero": 2,
+              "categoria": "Completamento e riconoscimento",
+              "icona": "matita",
+              "consegna": "Ricopia le parole sul quaderno inserendo la vocale iniziale mancante e cerchia tutte le vocali che trovi in ogni parola.",
+              "elementi": [
+                "a) ___mico  (A / O)",
+                "b) ___lefante  (E / I)",
+                "c) ___nverno  (I / U)",
+                "d) ___rologio  (O / A)",
+                "e) ___ccello  (U / E)"
+              ],
+              "righe_scrittura": 3,
+              "soluzione": [
+                "a) amico — vocali: a, i, o",
+                "b) elefante — vocali: e, e, a, e",
+                "c) inverno — vocali: i, e, o",
+                "d) orologio — vocali: o, o, o, i, o",
+                "e) uccello — vocali: u, e, o"
+              ],
+              "spiegazione": "Leggere insieme le cinque parole lentamente scandendo le sillabe per rinforzare la corrispondenza suono-lettera."
+            },
+            {
+              "numero": 3,
+              "categoria": "Produzione orale · A coppie e al docente",
+              "icona": "coppie",
+              "tag": "3 minuti · Orale",
+              "consegna": "Con il compagno di banco, scegli una vocale e inventa a voce due parole che iniziano con quel suono. Poi presentati al docente con due frasi brevi ad alta voce: «Mi chiamo…» e «Oggi porto nello zaino…».",
+              "soluzione": [
+                "Esempio di produzione orale attesa: «La vocale A inizia le parole aula e acqua. Mi chiamo Sara. Oggi porto nello zaino il quaderno e l'astuccio.»"
+              ],
+              "spiegazione": "Valorizzare la chiarezza della pronuncia e incoraggiare frasi complete (soggetto + verbo + nome concreto) fin dalla prima giornata."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "prima-media",
+      "nome": "Classe Prima",
+      "etichetta": "180 giornate · Morfologia, verbi e scrittura",
+      "descrizione": "Analisi grammaticale completa senza abbreviazioni, studio morfologico completo del verbo, lessico preciso, micro-scrittura e produzione orale.",
+      "colore": "#2563eb",
+      "icona": "fa-solid fa-seedling",
+      "schede": [
+        {
+          "giorno": 1,
+          "modulo": 1,
+          "titolo_modulo": "Suoni, ortografia e prime fondamenta",
+          "tipo": "lingua",
+          "titolo": "Alla scoperta delle parole e del verbo",
+          "obiettivo": "Riconoscere le sillabe, individuare il verbo nella frase e analizzare articoli e nomi senza abbreviazioni.",
+          "tempo": "15 minuti",
+          "dritta_studente": "Non confondere un nome derivato da un verbo (come «la corsa») con un verbo vero e proprio: fai sempre la prova dell'articolo davanti alla parola e scrivi tutte le categorie grammaticali per esteso, senza abbreviazioni.",
+          "esercizi": [
+            {
+              "numero": 1,
+              "categoria": "Completamento e riconoscimento",
+              "icona": "matita",
+              "consegna": "Dividi in sillabe le seguenti parole e sottolinea il verbo in ciascuna delle due frasi finali.",
+              "elementi": [
+                "a) biblioteca -> ______________________________________",
+                "b) aquilone -> ______________________________________",
+                "c) sottolineare -> ______________________________________",
+                "d) «Lucia apre lo zaino rosso prima della lezione.» -> Verbo: _______________________",
+                "e) «I ragazzi ascoltano con attenzione la spiegazione.» -> Verbo: _______________________"
+              ],
+              "righe_scrittura": 0,
+              "soluzione": [
+                "a) bi-blio-te-ca",
+                "b) a-qui-lo-ne",
+                "c) sot-to-li-ne-a-re",
+                "d) Verbo: apre (voce del verbo aprire, terza coniugazione, modo indicativo, tempo presente, terza persona singolare).",
+                "e) Verbo: ascoltano (voce del verbo ascoltare, prima coniugazione, modo indicativo, tempo presente, terza persona plurale)."
+              ],
+              "spiegazione": "Richiamare l'attenzione sulla doppia consonante in sot-to-li-ne-a-re (si divide sempre) e sul dittongo in bi-blio-te-ca."
+            },
+            {
+              "numero": 2,
+              "categoria": "Analisi grammaticale per esteso",
+              "icona": "lente",
+              "consegna": "Leggi la frase, individua chi compie l'azione (il soggetto) e svolgi l'analisi grammaticale completa delle parole indicate, scrivendo tutte le denominazioni per esteso.",
+              "frase_stimolo": "«La maestra spiega una regola nuova.»  ->  Analizza: La · maestra · spiega · una · regola",
+              "avviso_esteso": "Ricorda: nessuna abbreviazione (scrivi sempre articolo determinativo, nome comune, modo indicativo, ecc.).",
+              "righe_scrittura": 6,
+              "soluzione_analisi": [
+                { "voce": "Soggetto (chi compie l'azione)", "dettaglio": "La maestra" },
+                { "voce": "La", "dettaglio": "articolo determinativo, femminile, singolare." },
+                { "voce": "maestra", "dettaglio": "nome comune di persona, femminile, singolare, concreto, individuale." },
+                { "voce": "spiega", "dettaglio": "voce del verbo spiegare, prima coniugazione, modo indicativo, tempo presente, terza persona singolare, forma attiva, transitivo." },
+                { "voce": "una", "dettaglio": "articolo indeterminativo, femminile, singolare." },
+                { "voce": "regola", "dettaglio": "nome comune di cosa, femminile, singolare, astratto, individuale." }
+              ],
+              "spiegazione": "In prima media il soggetto viene riconosciuto come comprensione del significato della frase, senza introdurre l'analisi logica."
+            },
+            {
+              "numero": 3,
+              "categoria": "Orale a coppie · Spiega al docente",
+              "icona": "coppie",
+              "tag": "2–3 minuti · Orale",
+              "consegna": "Confrontati con il tuo compagno di banco: tra «corsa», «corro», «veloce» e «correndo», quali sono verbi e quale è un nome? Poi illustra la regola al docente spiegando a voce come si distingue un nome da un verbo e portando un tuo esempio.",
+              "soluzione": [
+                "Verbi: corro (voce del verbo correre, modo indicativo, tempo presente) e correndo (voce del verbo correre, modo gerundio, tempo presente).",
+                "Nome: corsa (nome comune di cosa, femminile, singolare; accetta l'articolo: «la corsa»).",
+                "Aggettivo qualificativo: veloce."
+              ],
+              "spiegazione": "Chiedere a 1–2 coppie di esporre la regola ad alta voce alla classe usando la prova dell'articolo con un esempio inventato."
+            }
+          ]
+        },
+        {
+          "giorno": 2,
+          "modulo": 1,
+          "titolo_modulo": "Suoni, ortografia e prime fondamenta",
+          "tipo": "scrittura",
+          "titolo": "Parole precise per descrivere la classe",
+          "obiettivo": "Arricchire il lessico sostituendo parole generiche, scrivere una breve descrizione ordinata ed esporla oralmente.",
+          "tempo": "15 minuti",
+          "dritta_studente": "Le parole «cosa», «fare» e «bello» funzionano in mille situazioni, ma non fanno vedere davvero ciò che descrivi: scegli sempre un nome concreto e un verbo preciso che mostrino l'azione.",
+          "esercizi": [
+            {
+              "numero": 1,
+              "categoria": "Lessico e stile",
+              "icona": "stella",
+              "consegna": "Le parole «cosa» e «fare» sono troppo generiche. Riscrivi le espressioni sostituendo le parole tra virgolette con un nome o un verbo più preciso.",
+              "elementi": [
+                "a) Mettere una «cosa» nello zaino -> ______________________________________________",
+                "b) «Fare» un disegno sul quaderno -> ______________________________________________",
+                "c) «Fare» rumore con la sedia -> __________________________________________________",
+                "d) Una «cosa» appesa alla parete -> _______________________________________________"
+              ],
+              "righe_scrittura": 0,
+              "soluzione": [
+                "a) Esempi validi: riporre l'astuccio / infilare il diario / sistemare il libro nello zaino.",
+                "b) Esempi validi: tracciare / realizzare / schizzare un disegno sul quaderno.",
+                "c) Esempi validi: trascinare / far stridere / spostare rumorosamente la sedia.",
+                "d) Esempi validi: una cartina geografica / un cartellone / un orologio appeso alla parete."
+              ],
+              "spiegazione": "Accogliere ogni sostituzione pertinente e valorizzare i verbi che descrivono l'azione con maggiore concretezza."
+            },
+            {
+              "numero": 2,
+              "categoria": "Micro-produzione scritta",
+              "icona": "penna",
+              "consegna": "Osserva la tua aula e descrivila in 4–5 righe. Vincoli: usa almeno tre nomi concreti precisi, tre verbi al modo indicativo tempo presente e non usare mai le parole «cosa» e «bello».",
+              "righe_scrittura": 6,
+              "soluzione": [
+                "Esempio di svolgimento modello: «La nostra aula si affaccia sul cortile alberato attraverso tre finestre luminose. Alla parete principale spicca una grande lavagna interattiva, mentre sugli scaffali riposano dizionari e raccoglitori colorati. Sul mio banco tengo un quaderno a righe e una penna blu. Ogni mattina il profumo dei libri nuovi accompagna l'inizio delle lezioni.»"
+              ],
+              "spiegazione": "Controllare ortografia di base (maiuscole dopo il punto, accenti), presenza di almeno tre verbi precisi al presente indicativo e assenza di parole generiche."
+            },
+            {
+              "numero": 3,
+              "categoria": "Produzione orale e revisione a coppie",
+              "icona": "coppie",
+              "tag": "2–3 minuti · Orale",
+              "consegna": "Leggi ad alta voce le tue righe al compagno e poi descrivi oralmente per 30 secondi un altro oggetto dell'aula senza mai dire «cosa» o «bello». Il compagno verifica i vincoli e propone una parola ancora più precisa.",
+              "soluzione": [
+                "Attività di produzione orale e revisione tra pari: esposizione chiara di 30 secondi senza parole generiche + controllo reciproco dei vincoli."
+              ],
+              "spiegazione": "Raccogliere alla LIM 4 o 5 verbi e nomi particolarmente efficaci emersi dalle coppie."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "seconda-media",
+      "nome": "Classe Seconda",
+      "etichetta": "180 giornate · Analisi logica, verbi e stile",
+      "descrizione": "Consolidamento di morfologia e verbi, analisi logica completa della frase semplice senza abbreviazioni, arricchimento lessicale e oralità.",
+      "colore": "#16a34a",
+      "icona": "fa-solid fa-compass",
+      "schede": [
+        {
+          "giorno": 30,
+          "modulo": 2,
+          "titolo_modulo": "Soggetto e predicato",
+          "tipo": "lingua",
+          "titolo": "Predicato verbale, predicato nominale e ruolo del verbo",
+          "obiettivo": "Distinguere il predicato verbale dal predicato nominale e svolgere l'analisi logica e verbale per esteso senza abbreviazioni.",
+          "tempo": "15 minuti",
+          "dritta_studente": "Il verbo «essere» forma un predicato verbale quando significa «trovarsi, esistere, appartenere» oppure quando fa da ausiliare a un altro verbo; forma invece un predicato nominale quando collega il soggetto a un aggettivo o a un nome.",
+          "esercizi": [
+            {
+              "numero": 1,
+              "categoria": "Classificazione e trasformazione",
+              "icona": "matita",
+              "consegna": "Indica per esteso se il verbo «essere» forma un predicato verbale, un predicato nominale oppure funge da ausiliare di un predicato verbale.",
+              "elementi": [
+                "a) Il quaderno è sul tavolo. -> ___________________________________________________",
+                "b) Quel racconto è molto avvincente. -> ___________________________________________",
+                "c) Marta è partita all'alba. -> __________________________________________________",
+                "d) I miei cugini sono musicisti. -> _______________________________________________"
+              ],
+              "righe_scrittura": 0,
+              "soluzione": [
+                "a) è: predicato verbale (ha significato proprio di «si trova»).",
+                "b) è molto avvincente: predicato nominale (copula + parte nominale).",
+                "c) è partita: predicato verbale (il verbo essere è ausiliare del verbo partire, tempo passato prossimo).",
+                "d) sono musicisti: predicato nominale (copula + parte nominale)."
+              ],
+              "spiegazione": "Insistere sulla distinzione tra «essere» con significato di trovarsi/esistere (predicato verbale) ed «essere» come copula davanti a un aggettivo o a un nome (predicato nominale)."
+            },
+            {
+              "numero": 2,
+              "categoria": "Analisi logica e analisi del verbo",
+              "icona": "lente",
+              "consegna": "Svolgi l'analisi logica completa della frase senza abbreviazioni; poi analizza grammaticalmente per esteso il verbo.",
+              "frase_stimolo": "«I ragazzi della seconda B sembravano molto soddisfatti dopo la gara.»",
+              "avviso_esteso": "Ricorda: nessuna abbreviazione (scrivi soggetto, predicato nominale, complemento di specificazione, ecc.).",
+              "righe_scrittura": 6,
+              "soluzione_analisi": [
+                { "voce": "I ragazzi", "dettaglio": "soggetto." },
+                { "voce": "della seconda B", "dettaglio": "complemento di specificazione (con attributo numerale ordinale «seconda»)." },
+                { "voce": "sembravano molto soddisfatti", "dettaglio": "predicato nominale (verbo copulativo «sembravano» + parte nominale «molto soddisfatti»)." },
+                { "voce": "dopo la gara", "dettaglio": "complemento di tempo determinato." },
+                { "voce": "Analisi grammaticale del verbo «sembravano»", "dettaglio": "voce del verbo sembrare, prima coniugazione, modo indicativo, tempo imperfetto, terza persona plurale, forma attiva, intransitivo (verbo copulativo)." }
+              ],
+              "spiegazione": "In seconda media il verbo viene sempre richiamato sul piano morfologico insieme alla sua funzione sintattica nella frase semplice; non si introduce ancora l'analisi del periodo."
+            },
+            {
+              "numero": 3,
+              "categoria": "Orale a coppie · Spiega al docente",
+              "icona": "coppie",
+              "tag": "2–3 minuti · Orale",
+              "consegna": "A turno con il compagno, inventate una frase con il verbo «essere» come predicato verbale e una come predicato nominale. Poi spiega al docente la regola che permette di distinguerle, portando i tuoi due esempi.",
+              "soluzione": [
+                "Esempio di predicato verbale: «Le chiavi sono dentro lo zaino» (essere = trovarsi).",
+                "Esempio di predicato nominale: «Le chiavi sono nuove» (essere collega il soggetto a una qualità)."
+              ],
+              "spiegazione": "Verificare che gli studenti giustifichino la regola con chiarezza espositiva e non soltanto citando una definizione a memoria."
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "id": "terza-media",
+      "nome": "Classe Terza",
+      "etichetta": "180 giornate · Periodo, verbi e argomentazione",
+      "descrizione": "Analisi grammaticale, logica e del periodo complete senza abbreviazioni, uso dei modi verbali, scrittura argomentativa e preparazione Esame di Stato.",
+      "colore": "#9333ea",
+      "icona": "fa-solid fa-graduation-cap",
+      "schede": [
+        {
+          "giorno": 60,
+          "modulo": 3,
+          "titolo_modulo": "La coordinazione",
+          "tipo": "verifica",
+          "titolo": "Verifica di fine modulo — Principale e proposizioni coordinate",
+          "obiettivo": "Riconoscere i predicati e i tempi verbali, classificare le proposizioni coordinate senza abbreviazioni e costruire un breve testo argomentativo coerente.",
+          "tempo": "25 minuti",
+          "punteggio_massimo": 20,
+          "esercizi": [
+            {
+              "numero": 1,
+              "categoria": "Riconoscimento connettivi e verbi",
+              "icona": "verifica",
+              "punti": 6,
+              "consegna": "Completa ciascun periodo scegliendo il connettivo coordinante adatto (infatti, quindi, tuttavia, oppure), poi scrivi per esteso il tipo di coordinazione e il modo e tempo del verbo evidenziato.",
+              "elementi": [
+                "a) Il progetto richiede impegno; ________________, i risultati ci ripagheranno. -> Coordinazione: ________________________ · Verbo «ripagheranno»: ________________________",
+                "b) Non ho portato l'ombrello, ________________ ho preso tutta la pioggia. -> Coordinazione: ________________________ · Verbo «ho preso»: ________________________",
+                "c) Preferisci studiare in biblioteca ________________ restare in aula studio? -> Coordinazione: ________________________ · Verbo «Preferisci»: ________________________"
+              ],
+              "righe_scrittura": 0,
+              "soluzione": [
+                "a) Connettivo: tuttavia -> proposizione coordinata avversativa · ripagheranno: modo indicativo, tempo futuro semplice (terza persona plurale).",
+                "b) Connettivo: quindi -> proposizione coordinata conclusiva · ho preso: modo indicativo, tempo passato prossimo (prima persona singolare).",
+                "c) Connettivo: oppure -> proposizione coordinata disgiuntiva · Preferisci: modo indicativo, tempo presente (seconda persona singolare)."
+              ],
+              "spiegazione": "Assegnare 1 punto per ciascun connettivo e tipo di coordinazione corretti (3 punti) e 1 punto per ciascuna analisi verbale completa per esteso (3 punti)."
+            },
+            {
+              "numero": 2,
+              "categoria": "Analisi completa del periodo",
+              "icona": "lente",
+              "punti": 8,
+              "consegna": "Dividi il periodo in proposizioni e svolgi l'analisi del periodo completa, scrivendo ogni denominazione per esteso senza abbreviazioni.",
+              "frase_stimolo": "«Abbiamo analizzato i dati con molta attenzione, tuttavia il risultato non ci convince ancora, quindi ripeteremo l'esperimento domani e confronteremo i nuovi valori.»",
+              "avviso_esteso": "Ricorda: individua prima tutti i predicati, poi scrivi per esteso proposizione principale e ogni proposizione coordinata con la sua tipologia.",
+              "righe_scrittura": 5,
+              "soluzione_analisi": [
+                { "voce": "Abbiamo analizzato i dati con molta attenzione", "dettaglio": "proposizione principale (enunciativa)." },
+                { "voce": "tuttavia il risultato non ci convince ancora", "dettaglio": "proposizione coordinata avversativa alla proposizione principale." },
+                { "voce": "quindi ripeteremo l'esperimento domani", "dettaglio": "proposizione coordinata conclusiva." },
+                { "voce": "e confronteremo i nuovi valori", "dettaglio": "proposizione coordinata copulativa." }
+              ],
+              "spiegazione": "Assegnare 2 punti per ciascuna proposizione correttamente delimitata e classificata per esteso (totale 8 punti)."
+            },
+            {
+              "numero": 3,
+              "categoria": "Micro-produzione argomentativa",
+              "icona": "penna",
+              "punti": 6,
+              "consegna": "Scrivi un breve testo argomentativo (6–7 righe) sull'utilità di studiare in gruppo. Vincoli: inserisci e sottolinea una proposizione coordinata esplicativa (con «infatti»), una avversativa (con «tuttavia» o «però») e una conclusiva (con «quindi» o «perciò»).",
+              "righe_scrittura": 5,
+              "soluzione": [
+                "Esempio di svolgimento modello: «Studiare in gruppo aiuta a comprendere meglio gli argomenti più complessi; infatti, il confronto con i compagni chiarisce subito molti dubbi. Tuttavia, senza regole precise il lavoro rischia di trasformarsi in una chiacchierata dispersiva. Occorre quindi stabilire un obiettivo chiaro prima di iniziare e dividere i compiti in modo equilibrato. Così ogni studente partecipa attivamente e consolida le proprie competenze.»"
+              ],
+              "spiegazione": "Valutare pertinenza e chiarezza (2 punti), uso corretto e sottolineatura delle tre coordinate richieste (3 punti), correttezza ortografica e verbale (1 punto)."
+            }
+          ],
+          "griglia_valutazione": [
+            { "criterio": "Esercizio 1 — Connettivi, coordinazione e verbi per esteso", "punti": "6 punti" },
+            { "criterio": "Esercizio 2 — Analisi completa del periodo senza abbreviazioni", "punti": "8 punti" },
+            { "criterio": "Esercizio 3 — Micro-produzione argomentativa con vincoli", "punti": "6 punti" },
+            { "criterio": "Totale prova (voto in decimi = punteggio diviso 2)", "punti": "20 punti" }
+          ]
+        }
+      ]
+    }
+  ]
+}

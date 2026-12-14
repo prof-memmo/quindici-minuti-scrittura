@@ -1,0 +1,16 @@
+{
+  "name": "Quindici minuti di laboratorio di scrittura | Prof. Memmo",
+  "short_name": "15 Min Scrittura",
+  "description": "Percorso quotidiano di riflessione sulla lingua, lessico, stile, scrittura e oralità per la scuola secondaria di primo grado.",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#ffffff",
+  "theme_color": "#ffffff",
+  "icons": [
+    {
+      "src": "assets/branding/quindici-minuti-scrittura-badge.png",
+      "sizes": "1024x1024",
+      "type": "image/png"
+    }
+  ]
+}

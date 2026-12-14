@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, user-scalable=yes">
+  <title>Quindici minuti di laboratorio di scrittura | Prof. Memmo</title>
+  <meta name="description"
+    content="Percorso quotidiano di riflessione sulla lingua, alfabetizzazione, lessico, stile, scrittura e produzione orale per la scuola secondaria di primo grado.">
+
+  <!-- Favicon & PWA Icons -->
+  <link rel="icon" type="image/png" sizes="32x32" href="assets/branding/quindici-minuti-scrittura-badge.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="assets/branding/quindici-minuti-scrittura-badge.png">
+  <link rel="manifest" href="manifest.json">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="15 Min Scrittura">
+  <meta name="theme-color" content="#ffffff">
+
+  <!-- Google Fonts: Julius Sans One + Outfit + Inter + Playwrite IT Trad (Corsivo scolastico italiano) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@500;600&family=Inter:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Julius+Sans+One&family=Outfit:wght@500;600;700;800&family=Playwrite+IT+Trad:wght@100..400&display=swap"
+    rel="stylesheet">
+
+  <!-- FontAwesome CDN -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+  <!-- Stylesheet di Progetto -->
+  <link rel="stylesheet" href="css/style.css?v=20261213_b7_sfida">
+
+  <!-- Firebase SDKs Compat -->
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-auth-compat.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js"></script>
+
+  <!-- Configurazione Hub & Protezione Abbonamenti (Solo Piano Ecosistema Completo) -->
+  <script>window.HUB_GAME_ID = "quindici-minuti-scrittura";</script>
+  <script>
+    (function () {
+      var isPrev = window.location.pathname.indexOf('/preview') !== -1;
+      var cdnBase = isPrev
+        ? 'https://prof-memmo.github.io/prof-memmo-gestione-siti/preview/shared/'
+        : 'https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/';
+      document.write('<script src="' + cdnBase + 'hub-subscription-guard.js?v=20261213_15min"><\/script>');
+    })();
+  </script>
+</head>
+
+<body>
+
+  <!-- ==========================================
+       HEADER DELL'ECOSISTEMA (CONGELATO DIC 2026)
+       ========================================== -->
+  <header class="app-header" id="main-app-header">
+    <!-- Sinistra: Logo Progetto -->
+    <div class="header-left">
+      <button type="button" class="header-brand-btn" onclick="App.showView('view-welcome')"
+        aria-label="Torna alla Home">
+        <img src="assets/branding/quindici-minuti-scrittura-header.png"
+          alt="15 Minuti di Laboratorio — Grammatica e riflessione sulla lingua"
+          class="header-game-logo"
+          onerror="this.src='https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/branding/games/quindici-minuti-scrittura-header.png';">
+      </button>
+    </div>
+
+    <!-- Centro: Avatar Prof. Memmo (Scritta Nera per Base Bianca) -->
+    <div class="header-center-logo">
+      <div class="header-prof-logo-wrapper" onclick="App.showView('view-welcome')" title="Torna alla Home">
+        <img
+          src="https://prof-memmo.github.io/prof-memmo-gestione-siti/assets/prof_memmo_dark.png"
+          class="header-prof-logo" alt="Prof. Memmo Logo"
+          onerror="this.onerror=null; this.src='https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/branding/prof-memmo/avatar.png';">
+      </div>
+    </div>
+
+    <!-- Destra: User Menu & Dropdown Congelato -->
+    <div class="header-right">
+      <div class="user-menu-container">
+        <div class="user-menu-trigger" id="user-menu-trigger" onclick="App.toggleUserDropdown(event)">
+          <div class="user-avatar-circle">
+            <img id="header-user-avatar"
+              src="https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/avatars/6.png" alt="Avatar"
+              onerror="this.src='https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/branding/prof-memmo/prof-memmo-avatar.png'">
+          </div>
+          <div class="user-trigger-text">
+            <span class="user-trigger-name" id="header-user-name">ACCEDI</span>
+            <span class="user-trigger-role" id="header-user-role">OSPITE</span>
+          </div>
+          <script>
+            (function () {
+              try {
+                var keys = ['pm_15min_user', 'hub_user', 'pm_oratore_user', 'fanta_user', 'corte_user'];
+                var parsed = null;
+                for (var i = 0; i < keys.length; i++) {
+                  var raw = localStorage.getItem(keys[i]);
+                  if (raw) {
+                    try {
+                      var obj = JSON.parse(raw);
+                      if (obj && (obj.name || obj.email)) { parsed = obj; break; }
+                    } catch (e) { }
+                  }
+                }
+                if (parsed) {
+                  var isAdm = (parsed.role === 'admin' || (parsed.email && parsed.email.toLowerCase() === 'prof.memmo@gmail.com'));
+                  var nm = isAdm ? 'PROF. MEMMO' : (parsed.name || parsed.email.split('@')[0]).toUpperCase();
+                  var rl = isAdm ? 'AMMINISTRATORE' : (parsed.role === 'studente' ? 'STUDENTE' : 'DOCENTE');
+                  var elN = document.getElementById('header-user-name');
+                  if (elN) elN.textContent = nm;
+                  var elR = document.getElementById('header-user-role');
+                  if (elR) elR.textContent = rl;
+                  if (parsed.avatar) {
+                    var elA = document.getElementById('header-user-avatar');
+                    if (elA) elA.src = parsed.avatar;
+                  }
+                }
+              } catch (e) { }
+            })();
+          </script>
+          <span class="user-trigger-chevron"><i class="fa-solid fa-chevron-down"></i></span>
+        </div>
+
+        <!-- Dropdown Card Congelata -->
+        <div class="user-dropdown hidden" id="user-dropdown">
+          <div class="dropdown-user-header">
+            <div class="dropdown-user-title" id="dropdown-user-name">ACCESSO DOCENTE</div>
+            <div class="dropdown-user-subtitle" id="dropdown-user-role-sub">ECOSISTEMA PROF. MEMMO</div>
+          </div>
+
+          <div class="dropdown-music-box">
+            <div class="music-header">
+              <span class="music-label"><i class="fa-solid fa-music"></i> SOTTOFONDO</span>
+              <a href="https://freetouse.com/music" target="_blank" rel="noopener noreferrer"
+                class="music-link">FREETOUSE.COM/MUSIC</a>
+            </div>
+            <div class="music-capsule">
+              <span class="music-track-title" id="music-track-title">Aventure - Close Friends</span>
+              <div class="music-btns">
+                <button type="button" class="music-btn-icon" onclick="AudioEngine.prevTrack()" title="Precedente"><i
+                    class="fa-solid fa-backward-step"></i></button>
+                <button type="button" class="music-play-btn" id="music-play-btn" onclick="AudioEngine.togglePlay()"
+                  title="Play/Pausa"><i class="fa-solid fa-play"></i></button>
+                <button type="button" class="music-btn-icon" onclick="AudioEngine.nextTrack()" title="Successiva"><i
+                    class="fa-solid fa-forward-step"></i></button>
+              </div>
+            </div>
+          </div>
+
+          <button type="button" class="dropdown-pill-btn btn-login-primary" id="btn-login-hub-dropdown"
+            onclick="App.goToUnifiedLogin()">
+            <i class="fa-solid fa-right-to-bracket"></i> Accedi tramite Hub
+          </button>
+
+          <button type="button" class="dropdown-pill-btn" id="btn-profile-dropdown" style="display: none;"
+            onclick="window.open('https://prof-memmo.github.io/games/profilo.html', '_blank', 'noopener,noreferrer')">
+            <i class="fa-solid fa-user-gear"></i> Gestisci Profilo Hub
+          </button>
+
+          <button type="button" class="dropdown-pill-btn"
+            onclick="if(window.openSharedModal) window.openSharedModal('invita');">
+            <i class="fa-solid fa-paper-plane"></i> Invita un Collega
+          </button>
+
+          <button type="button" class="dropdown-pill-btn" id="btn-notifiche-dropdown"
+            onclick="if(window.openSharedModal) window.openSharedModal('notifiche');">
+            <i class="fa-solid fa-bell"></i> Notifiche <span id="dropdown-notif-badge" class="badge-notif-pill"
+              style="display:none;">0</span>
+          </button>
+
+          <div class="dropdown-bottom-row">
+            <button type="button" class="dropdown-pill-btn btn-disattiva-musica" id="music-mute-toggle-btn"
+              onclick="AudioEngine.toggleMute()">
+              <i class="fa-solid fa-volume-high"></i> Disattiva Musica
+            </button>
+            <button type="button" class="dropdown-pill-btn btn-esci-red" id="btn-logout-dropdown"
+              onclick="App.confirmLogout()">
+              <i class="fa-solid fa-power-off"></i> Esci
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- ==========================================
+       MAIN CONTAINER DELLE VISTE SPA
+       ========================================== -->
+  <main class="main-container">
+
+    <!-- 1. VIEW: WELCOME HOME (ESSENZIALE COME PARLA CON ME, ZERO SCROLL) -->
+    <section id="view-welcome" class="view active">
+      <div class="welcome-hero">
+        <img src="assets/branding/quindici-minuti-scrittura-badge.png"
+          alt="15 Minuti di Laboratorio — Grammatica e riflessione sulla lingua"
+          class="welcome-hero-logo"
+          onerror="this.src='https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/branding/games/quindici-minuti-scrittura-badge.png';">
+        <p class="welcome-subtitle">
+          Routine quotidiana di <strong>15 minuti</strong> per allenare grammatica, verbi, lessico, scrittura e oralità sul
+          <em>quaderno piccolino</em> alla LIM oppure stampando la singola scheda A4. Scegli il percorso della tua classe:
+        </p>
+      </div>
+
+      <div class="classi-grid" id="classi-grid">
+        <!-- Popolato da data/schede.json -->
+      </div>
+
+      <footer class="view-footer-copyright">
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('privacy')">Privacy
+            Policy</a>
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('termini')">Termini e
+            Condizioni</a>
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('contatti')">Contatti</a>
+          <a href="https://prof-memmo.github.io/games/condividi-esperienza.html" target="_blank"
+            rel="noopener noreferrer">Condividi Esperienza</a>
+        </div>
+        <div class="footer-badge-text-row">
+          <img src="https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/legal/patamu-badge.png"
+            alt="Patamu" class="patamu-footer-badge" style="height: 52px; object-fit: contain; flex-shrink: 0;">
+          <p class="footer-copy">
+            &copy; 2026 Guglielmo Piersanti. Tutti i contenuti presenti su questo sito sono di proprietà dell'autore e
+            sono protetti tramite deposito e marcatura temporale presso Patamu. I contenuti sono inoltre distribuiti con
+            licenza Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0).
+          </p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 2. VIEW: SCHEDA LIM & STAMPA SINGOLA -->
+    <section id="view-scheda" class="view">
+      <div class="lim-toolbar">
+        <div class="lim-toolbar-left">
+          <button type="button" class="btn-lim" onclick="App.showView('view-welcome')">
+            <i class="fa-solid fa-arrow-left"></i> Percorsi
+          </button>
+          <select id="select-percorso" class="lim-select lim-select-percorso" aria-label="Scegli percorso"
+            onchange="App.onChangePercorso(this.value)"></select>
+          <select id="select-scheda" class="lim-select lim-select-scheda" aria-label="Scegli giornata"
+            onchange="App.onChangeScheda(this.value)"></select>
+        </div>
+        <div class="lim-toolbar-right">
+          <button type="button" class="btn-lim btn-lim-soluzioni" id="btn-toggle-soluzioni"
+            onclick="App.toggleSoluzioni()">
+            <i class="fa-solid fa-eye"></i> Soluzioni
+          </button>
+          <button type="button" class="btn-lim btn-lim-stampa" onclick="App.stampaSingolaScheda()">
+            <i class="fa-solid fa-print"></i> Stampa A4
+          </button>
+        </div>
+      </div>
+
+      <div id="scheda-container">
+        <!-- Popolato dinamicamente da App.renderScheda() -->
+      </div>
+
+      <div id="scheda-print-a4" class="scheda-print-only" aria-hidden="true">
+        <!-- Scheda A4 completa ricomposta automaticamente per la stampa singola -->
+      </div>
+
+      <footer class="view-footer-copyright">
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('privacy')">Privacy
+            Policy</a>
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('termini')">Termini e
+            Condizioni</a>
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('contatti')">Contatti</a>
+          <a href="https://prof-memmo.github.io/games/condividi-esperienza.html" target="_blank"
+            rel="noopener noreferrer">Condividi Esperienza</a>
+        </div>
+        <div class="footer-badge-text-row">
+          <img src="https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/legal/patamu-badge.png"
+            alt="Patamu" class="patamu-footer-badge" style="height: 52px; object-fit: contain; flex-shrink: 0;">
+          <p class="footer-copy">
+            &copy; 2026 Guglielmo Piersanti. Tutti i contenuti presenti su questo sito sono di proprietà dell'autore e
+            sono protetti tramite deposito e marcatura temporale presso Patamu. I contenuti sono inoltre distribuiti con
+            licenza Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0).
+          </p>
+        </div>
+      </footer>
+    </section>
+
+    <!-- 3. VIEW: REGOLAMENTO E PRESENTAZIONE DEL PROGETTO -->
+    <section id="view-regolamento" class="view">
+      <div class="regolamento-card">
+        <h2><i class="fa-solid fa-scale-balanced"></i> Il Progetto e il Regolamento</h2>
+
+        <h3>Parte 1 · Che cos'è «Quindici minuti di laboratorio di scrittura»</h3>
+        <p>
+          È un percorso quotidiano e intensivo di <strong>15 minuti al giorno</strong> dedicato alla riflessione sulla
+          lingua,
+          al lessico, allo stile, alla scrittura breve e alla produzione orale per le tre classi della scuola secondaria
+          di primo grado
+          (con in più il <strong>Modulo 0 di Alfabetizzazione</strong>). Non sostituisce né preclude le normali lezioni
+          settimanali
+          di grammatica, antologia e scrittura: le affianca come allenamento costante.
+        </p>
+
+        <h3>Parte 2 · Il consiglio del «quaderno piccolino»</h3>
+        <p>
+          Si consiglia a ogni studente di procurarsi un <strong>quaderno piccolo (formato A5)</strong> da portare ogni
+          giorno in classe
+          e dedicare esclusivamente a questo laboratorio. In modalità LIM gli alunni svolgono gli esercizi sul proprio
+          quaderno senza
+          spreco di fotocopie, costruendo a fine anno un diario ordinato dei propri progressi.
+        </p>
+
+        <h3>Parte 3 · Cooperative learning, oralità e zero abbreviazioni</h3>
+        <p>
+          Ogni giornata unisce esercizi brevi, analisi scritta <strong>sempre per esteso senza abbreviazioni</strong>
+          (con il verbo presente in tutti e tre gli anni) e uno spazio orale: confronto a coppie, spiegazione della
+          regola al docente
+          con esempi propri e brevi prove di produzione orale. Non è una verifica quotidiana, ma una palestra guidata
+          con correzione immediata.
+        </p>
+
+        <h3>Parte 4 · Due versioni integrate (LIM + Stampa singola scheda)</h3>
+        <p>
+          Alla <strong>LIM</strong> il docente proietta la scheda del giorno e, con un clic sul pulsante dedicato,
+          mostra immediatamente
+          le soluzioni complete e le note didattiche. Quando serve (verifiche mensili di fine modulo, alfabetizzazione
+          con righe guidate o
+          alunni che beneficiano della copia cartacea), il docente può scaricare o stampare la <strong>singola scheda
+            A4</strong> desiderata.
+        </p>
+
+        <h3>Parte 5 · Confini chiari per classe</h3>
+        <p>
+          <strong>Modulo 0:</strong> alfabetizzazione NAI, corsivo guidato maiuscolo e minuscolo con illustrazioni,
+          suoni e prime frasi orali.<br>
+          <strong>Prima media:</strong> solo morfologia (incluso studio morfologico completo del verbo), riconoscimento
+          di soggetto e tempi verbali, lessico e micro-scrittura.<br>
+          <strong>Seconda media:</strong> consolidamento morfologia/verbi e analisi logica completa della frase semplice
+          (nessuna analisi del periodo).<br>
+          <strong>Terza media:</strong> consolidamento grammaticale, verbi, analisi logica e analisi del periodo
+          completa in vista dell'Esame di Stato.
+        </p>
+
+        <h3>Parte 6 · La Variante «Sfida +» (didattica inclusiva a due velocità)</h3>
+        <p>
+          Ogni esercizio integra una breve proposta facoltativa chiamata <strong>Sfida +</strong>: permette agli
+          studenti più rapidi o curiosi di spingersi un passo oltre (una frase in più, una trasformazione, un
+          ragionamento mirato o un arricchimento stilistico) senza mai creare tempi morti, mentre tutta la classe
+          lavora serenamente sul nucleo essenziale nei 15 minuti. Anche ogni <strong>Sfida +</strong> dispone della
+          propria soluzione immediata nella vista docente e, nelle verifiche di fine modulo, può valere come punto
+          bonus.
+        </p>
+      </div>
+
+      <footer class="view-footer-copyright">
+        <div class="footer-legal-links">
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('privacy')">Privacy
+            Policy</a>
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('termini')">Termini e
+            Condizioni</a>
+          <a href="javascript:void(0)" onclick="if(window.openSharedModal) openSharedModal('contatti')">Contatti</a>
+          <a href="https://prof-memmo.github.io/games/condividi-esperienza.html" target="_blank"
+            rel="noopener noreferrer">Condividi Esperienza</a>
+        </div>
+        <div class="footer-badge-text-row">
+          <img src="https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/legal/patamu-badge.png"
+            alt="Patamu" class="patamu-footer-badge" style="height: 52px; object-fit: contain; flex-shrink: 0;">
+          <p class="footer-copy">
+            &copy; 2026 Guglielmo Piersanti. Tutti i contenuti presenti su questo sito sono di proprietà dell'autore e
+            sono protetti tramite deposito e marcatura temporale presso Patamu. I contenuti sono inoltre distribuiti con
+            licenza Creative Commons Attribution-NonCommercial-NoDerivatives 4.0 International (CC BY-NC-ND 4.0).
+          </p>
+        </div>
+      </footer>
+    </section>
+
+  </main>
+
+  <!-- ==========================================
+       BOTTOM DOCK NAVIGATION BAR (CONGELATA)
+       ========================================== -->
+  <nav class="bottom-bar" aria-label="Navigazione principale">
+    <button type="button" class="tab-item active" data-view="view-welcome" onclick="App.showView('view-welcome')"
+      data-tooltip="Home">
+      <i class="fa-solid fa-house"></i>
+      <span>Home</span>
+    </button>
+    <button type="button" class="tab-item" onclick="App.openMiniguida()" data-tooltip="Miniguida">
+      <i class="fa-solid fa-circle-question"></i>
+      <span>Miniguida</span>
+    </button>
+    <button type="button" class="tab-item" data-view="view-regolamento" onclick="App.showView('view-regolamento')"
+      data-tooltip="Regolamento">
+      <i class="fa-solid fa-scale-balanced"></i>
+      <span>Regolamento</span>
+    </button>
+  </nav>
+
+  <!-- ==========================================
+       MODALE MINIGUIDA A PASSAGGI (PARTE 1–4)
+       ========================================== -->
+  <div id="miniguida-modal" class="modal-overlay hidden" onclick="if(event.target===this) App.closeMiniguida();">
+    <div class="miniguida-modal-card" role="dialog" aria-modal="true" aria-labelledby="guide-modal-title">
+      <div class="miniguida-aside">
+        <img
+          src="https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/branding/prof-memmo/prof-memmo-full.png"
+          alt="Prof. Memmo"
+          onerror="this.src='https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/branding/prof-memmo/prof-memmo-avatar.png';">
+      </div>
+      <div class="miniguida-body">
+        <button type="button" class="modal-close-btn" onclick="App.closeMiniguida()" aria-label="Chiudi Miniguida">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+        <h2 id="guide-modal-title" class="miniguida-title">Miniguida · Il Progetto</h2>
+        <div class="miniguida-stage">
+          <div id="guide-step-icon" class="miniguida-icon">📓</div>
+          <h3 id="guide-step-title" class="miniguida-step-heading">Parte 1 · 15 minuti al giorno</h3>
+          <p id="guide-step-desc" class="miniguida-step-desc"></p>
+        </div>
+        <div class="miniguida-footer">
+          <div id="guide-step-num" class="miniguida-counter">Parte 1 di 5</div>
+          <div class="miniguida-btns">
+            <button type="button" id="guide-prev-btn" class="guide-btn-prev"
+              onclick="App.prevGuideStep()">Indietro</button>
+            <button type="button" id="guide-next-btn" class="guide-btn-next" onclick="App.nextGuideStep()">Avanti
+              ➔</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts Condivisi Ecosistema -->
+  <script>
+    (function () {
+      var isPrev = window.location.pathname.indexOf('/preview') !== -1;
+      var cdnBase = isPrev
+        ? 'https://prof-memmo.github.io/prof-memmo-gestione-siti/preview/shared/'
+        : 'https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/';
+      document.write('<script src="' + cdnBase + 'legal-modal.js?v=20261020_legal"><\/script>');
+      document.write('<script src="' + cdnBase + 'hub-salute.js?v=20261206_salute"><\/script>');
+    })();
+  </script>
+  <script src="js/firebase-init.js?v=20261213_b1"></script>
+  <script src="js/auth/session.js?v=20261213_b1"></script>
+  <script src="js/music.js?v=20261213_b1"></script>
+  <script src="data/schede-bundle.js?v=20261213_b2"></script>
+  <script src="data/modulo-0-data.js?v=20261213_b7_sfida"></script>
+  <script src="data/prima-media-m1-data.js?v=20261213_b7_sfida"></script>
+  <script src="data/seconda-media-m1-data.js?v=20261213_b7_sfida"></script>
+  <script src="data/terza-media-m1-data.js?v=20261213_b7_sfida"></script>
+  <script src="js/app.js?v=20261213_b7_sfida"></script>
+
+  <!-- Guardiano Link Footer Condividi Esperienza -->
+  <script>
+    (function () {
+      if (!window.MutationObserver) return;
+      document.querySelectorAll('.footer-legal-links').forEach(function (fl) {
+        var expected = fl.innerHTML;
+        var obs = new MutationObserver(function () {
+          if (!fl.querySelector('a[href*="condividi-esperienza"]')) {
+            fl.innerHTML = expected;
+          }
+        });
+        obs.observe(fl, { childList: true, subtree: true });
+      });
+    })();
+  </script>
+</body>
+
+</html>
