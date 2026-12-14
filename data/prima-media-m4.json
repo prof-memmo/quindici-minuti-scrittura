@@ -717,7 +717,7 @@
           "numero": 2,
           "categoria": "Analisi grammaticale per esteso",
           "icona": "lente",
-          "consegna": "Individua il soggetto e svolgi l'analisi grammaticale completa di tutte le parole della frase, senza abbreviazioni.",
+          "consegna": "Individua il soggetto e svolgi l'analisi grammaticale completa delle parole indicate, senza abbreviazioni.",
           "frase_stimolo": "«Qualche goccia fresca bagnò tutti i fiori del prato.»  ->  Analizza: Qualche · bagnò · tutti · i · fiori",
           "avviso_esteso": "Ricorda: «Qualche» è aggettivo indefinito invariabile (usato solo al singolare)!",
           "righe_scrittura": 6,
