@@ -73,14 +73,28 @@ window.Auth = {
         const doc = await window.fbDb.collection('hub_users').doc(fbUser.uid).get();
         if (doc.exists) {
           const data = doc.data() || {};
-          this.role = (data.role === 'admin' || isSuperAdmin) ? 'admin' : (data.role || 'docente');
-          this.plan = data.subscription || data.abbonamento || (isSuperAdmin ? 'docente_ecosistema' : 'base');
+          const rawRole = String(data.role || data.ruolo || '').trim().toLowerCase();
+          const rawPlan = String(data.subscription || data.abbonamento || data.plan || '').trim().toLowerCase();
+          if (rawRole === 'admin' || rawRole === 'superadmin' || isSuperAdmin) {
+            this.role = 'admin';
+            this.plan = 'docente_ecosistema';
+          } else if (rawRole === 'studente' || rawRole === 'student' || (fbUser.uid && fbUser.uid.startsWith('stud_')) || email.includes('@studente.profmemmo.it')) {
+            this.role = 'studente';
+            this.plan = 'studente';
+          } else if (rawRole === 'viandante' || rawPlan.includes('viandante')) {
+            this.role = 'viandante';
+            this.plan = rawPlan || 'viandante';
+          } else {
+            this.role = rawRole || 'docente';
+            this.plan = rawPlan || 'base';
+          }
           if (data.anagrafica && data.anagrafica.nome) this.name = data.anagrafica.nome;
           const rawAvatar = data.avatar || (data.anagrafica && data.anagrafica.avatar) || fbUser.photoURL || '';
           this.avatar = this.getSafeAvatarUrl(rawAvatar);
         } else {
-          this.role = isSuperAdmin ? 'admin' : 'studente';
-          this.plan = isSuperAdmin ? 'docente_ecosistema' : 'base';
+          const isStud = (fbUser.uid && fbUser.uid.startsWith('stud_')) || email.includes('@studente.profmemmo.it');
+          this.role = isSuperAdmin ? 'admin' : (isStud ? 'studente' : 'docente');
+          this.plan = isSuperAdmin ? 'docente_ecosistema' : (isStud ? 'studente' : 'base');
           this.avatar = this.getSafeAvatarUrl('');
         }
       }
@@ -108,7 +122,10 @@ window.Auth = {
   updateUI: function () {
     const isGuest = !this.user || this.role === 'guest';
     const isAdmin = this.role === 'admin' || (this.user && this.user.email && this.user.email.toLowerCase() === 'prof.memmo@gmail.com');
-    const roleLabel = isAdmin ? 'AMMINISTRATORE' : (isGuest ? 'OSPITE' : (this.role === 'studente' ? 'STUDENTE' : 'DOCENTE'));
+    const isViandante = this.role === 'viandante' || String(this.plan || '').toLowerCase().includes('viandante');
+    const roleLabel = isAdmin
+      ? 'AMMINISTRATORE'
+      : (isGuest ? 'OSPITE' : (this.role === 'studente' ? 'STUDENTE' : (isViandante ? 'VIANDANTE' : 'DOCENTE')));
     const displayName = isGuest ? 'ACCEDI' : this.name.toUpperCase();
 
     const setEl = (id, val) => { const el = document.getElementById(id); if (el) el.textContent = val; };
@@ -137,5 +154,11 @@ window.Auth = {
     this.name = 'Ospite';
     this.avatar = this.getSafeAvatarUrl('');
     this.updateUI();
+    if (window.App && typeof window.App.showView === 'function') {
+      const schedaView = document.getElementById('view-scheda');
+      if (schedaView && schedaView.classList.contains('active')) {
+        window.App.showView('view-welcome');
+      }
+    }
   }
 };

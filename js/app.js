@@ -180,7 +180,7 @@
         }
 
         this.renderClassiHome();
-        this.restoreState();
+        await this.restoreState();
       } catch (err) {
         console.error('Errore caricamento dataset schede:', err);
         const grid = document.getElementById('classi-grid');
@@ -218,7 +218,113 @@
       } catch (e) {}
     },
 
-    restoreState: function () {
+    verifyAccessForSchede: async function () {
+      const guard = window.HubSubscriptionGuard;
+      if (!guard) return true;
+
+      if (typeof guard.checkMaintenanceStatus === 'function' && guard.checkMaintenanceStatus()) {
+        return false;
+      }
+
+      let fbUser = (typeof firebase !== 'undefined' && firebase.auth) ? firebase.auth().currentUser : null;
+      if (!fbUser && typeof firebase !== 'undefined' && firebase.auth) {
+        await new Promise((resolve) => {
+          let unsub = null;
+          let timer = null;
+          const done = (u) => {
+            if (timer) clearTimeout(timer);
+            if (unsub) unsub();
+            if (u) fbUser = u;
+            resolve();
+          };
+          try {
+            unsub = firebase.auth().onAuthStateChanged((u) => done(u));
+            timer = setTimeout(() => done(null), 1200);
+          } catch (e) {
+            resolve();
+          }
+        });
+      }
+
+      const email = fbUser && fbUser.email ? fbUser.email.toLowerCase() : '';
+      if (email === 'prof.memmo@gmail.com') {
+        guard.hideBlockOverlay();
+        return true;
+      }
+
+      const authRole = (window.Auth && window.Auth.role) || 'guest';
+      let isStudent = false;
+      if (fbUser) {
+        if (
+          authRole === 'studente' ||
+          (fbUser.uid && fbUser.uid.startsWith('stud_')) ||
+          email.includes('@studente.profmemmo.it')
+        ) {
+          isStudent = true;
+        } else {
+          const db = window.db || window.fbDb || (typeof firebase !== 'undefined' && firebase.firestore && firebase.firestore());
+          if (db) {
+            try {
+              const snap = await db.collection('hub_users').doc(fbUser.uid).get();
+              if (snap.exists) {
+                const uData = snap.data() || {};
+                const uRole = String(uData.role || uData.ruolo || '').trim().toLowerCase();
+                if (uRole === 'studente' || uRole === 'student') {
+                  isStudent = true;
+                }
+              }
+            } catch (e) {}
+          }
+        }
+      } else {
+        try {
+          const params = new URLSearchParams(window.location.search);
+          const hasStudentCode = Boolean(
+            params.get('class') ||
+            localStorage.getItem('hub_user_class') ||
+            localStorage.getItem('pm_student_class') ||
+            localStorage.getItem('fanta_active_team_code')
+          );
+          if (hasStudentCode || authRole === 'studente') {
+            isStudent = true;
+          }
+        } catch (e) {}
+      }
+
+      if (isStudent) {
+        const isPrev = window.location.pathname.indexOf('/preview') !== -1;
+        const portalUrl = isPrev
+          ? 'https://prof-memmo.github.io/prof-memmo-gestione-siti/preview/portal.html?redirect=quindici-minuti-scrittura'
+          : 'https://prof-memmo.github.io/prof-memmo-gestione-siti/portal.html?redirect=quindici-minuti-scrittura';
+        guard.showBlockOverlay({
+          title: 'Area Riservata ai Docenti',
+          text: '15 Minuti di Laboratorio è uno strumento didattico riservato esclusivamente ai Docenti del Piano Ecosistema Completo (proiezione alla LIM e stampa schede A4). Esplora le attività dedicate alla tua classe nel catalogo!',
+          planLabel: fbUser ? 'Account Studente' : 'Sessione Studente / Non autenticato',
+          ctaText: fbUser ? 'Vai al Catalogo Giochi' : 'Accedi come Docente',
+          ctaIcon: fbUser ? 'fa-compass' : 'fa-right-to-bracket',
+          ctaUrl: fbUser ? 'https://prof-memmo.github.io/games/giochi.html' : portalUrl,
+          backText: 'Torna alla Home',
+          onBack: () => {
+            guard.hideBlockOverlay();
+            this.showView('view-welcome', true);
+          }
+        });
+        return false;
+      }
+
+      if (typeof guard.verifyAccess === 'function') {
+        const isAllowed = await guard.verifyAccess({
+          user: fbUser,
+          role: fbUser ? authRole : 'guest',
+          isPublicView: false
+        });
+        return Boolean(isAllowed);
+      }
+
+      return true;
+    },
+
+    restoreState: async function () {
       if (!this.data || !Array.isArray(this.data.percorsi)) return;
       let state = null;
 
@@ -249,6 +355,10 @@
       if (state.view === 'view-scheda' && state.percorsoId) {
         const percorso = this.data.percorsi.find((p) => p.id === state.percorsoId);
         if (percorso && percorso.schede && percorso.schede.length) {
+          const allowed = await this.verifyAccessForSchede();
+          if (!allowed) {
+            return;
+          }
           this.percorsoId = percorso.id;
           this.schedaIndex = Math.max(0, Math.min(state.schedaIndex || 0, percorso.schede.length - 1));
           const scheda = percorso.schede[this.schedaIndex];
@@ -257,17 +367,25 @@
           this.mostraSoluzioni = false;
           this.popolaSelettori();
           this.renderScheda();
-          this.showView('view-scheda');
+          await this.showView('view-scheda', true);
           return;
         }
       }
 
       if (state.view === 'view-regolamento') {
-        this.showView('view-regolamento');
+        await this.showView('view-regolamento', true);
       }
     },
 
-    showView: function (viewId) {
+    showView: async function (viewId, skipGuard) {
+      const isPublic = viewId === 'view-welcome' || viewId === 'view-regolamento';
+      if (!isPublic && !skipGuard) {
+        const allowed = await this.verifyAccessForSchede();
+        if (!allowed) return;
+      } else if (isPublic && window.HubSubscriptionGuard && !window.HubSubscriptionGuard.isMaintenanceBlocked) {
+        window.HubSubscriptionGuard.hideBlockOverlay();
+      }
+
       document.querySelectorAll('.view').forEach((v) => v.classList.remove('active'));
       const target = document.getElementById(viewId);
       if (target) target.classList.add('active');
@@ -325,14 +443,16 @@
       `).join('');
     },
 
-    apriPercorso: function (percorsoId) {
+    apriPercorso: async function (percorsoId) {
+      const allowed = await this.verifyAccessForSchede();
+      if (!allowed) return;
       this.percorsoId = percorsoId;
       this.schedaIndex = 0;
       this.slideIndex = 0;
       this.mostraSoluzioni = false;
       this.popolaSelettori();
       this.renderScheda();
-      this.showView('view-scheda');
+      await this.showView('view-scheda', true);
     },
 
     popolaSelettori: function () {

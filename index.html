@@ -105,8 +105,9 @@
                 }
                 if (parsed) {
                   var isAdm = (parsed.role === 'admin' || (parsed.email && parsed.email.toLowerCase() === 'prof.memmo@gmail.com'));
+                  var isViand = (parsed.role === 'viandante' || String(parsed.plan || '').toLowerCase().indexOf('viandante') !== -1);
                   var nm = isAdm ? 'PROF. MEMMO' : (parsed.name || parsed.email.split('@')[0]).toUpperCase();
-                  var rl = isAdm ? 'AMMINISTRATORE' : (parsed.role === 'studente' ? 'STUDENTE' : 'DOCENTE');
+                  var rl = isAdm ? 'AMMINISTRATORE' : (parsed.role === 'studente' ? 'STUDENTE' : (isViand ? 'VIANDANTE' : 'DOCENTE'));
                   var elN = document.getElementById('header-user-name');
                   if (elN) elN.textContent = nm;
                   var elR = document.getElementById('header-user-role');
@@ -437,8 +438,8 @@
       document.write('<script src="' + cdnBase + 'hub-salute.js?v=20261206_salute"><\/script>');
     })();
   </script>
-  <script src="js/firebase-init.js?v=20261213_b1"></script>
-  <script src="js/auth/session.js?v=20261213_b1"></script>
+  <script src="js/firebase-init.js?v=20261215_guard"></script>
+  <script src="js/auth/session.js?v=20261215_guard"></script>
   <script src="js/music.js?v=20261213_b1"></script>
   <script src="data/schede-bundle.js?v=20261213_b2"></script>
   <script src="data/modulo-0-data.js?v=20261213_b7_sfida"></script>
@@ -469,7 +470,7 @@
   <script src="data/terza-media-m7-data.js?v=20261214_m7"></script>
   <script src="data/terza-media-m8-data.js?v=20261214_m8"></script>
   <script src="data/terza-media-m9-data.js?v=20261215_m9"></script>
-  <script src="js/app.js?v=20261213_b7_sfida"></script>
+  <script src="js/app.js?v=20261215_guard"></script>
 
   <!-- Guardiano Link Footer Condividi Esperienza -->
   <script>

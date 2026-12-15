@@ -20,6 +20,7 @@
       firebase.initializeApp(firebaseConfig);
       window.fbAuth = firebase.auth();
       window.fbDb = firebase.firestore();
+      window.db = window.fbDb;
       console.log("Firebase Ecosistema Prof. Memmo inizializzato con successo.");
     } catch (e) {
       console.warn("Inizializzazione Firebase in modalità fallback locale:", e);
