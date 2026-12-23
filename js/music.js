@@ -6,12 +6,12 @@
 window.AudioEngine = {
   tracks: [
     {
-      title: 'Aventure - Close Friends',
-      url: 'https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/audio/close-friends.mp3'
+      title: 'Aylex - Where We Belong',
+      url: 'https://prof-memmo.github.io/prof-memmo-gestione-siti/assets/Musica/Aylex%20-%20Where%20We%20Belong%20(freetouse.com).mp3'
     },
     {
-      title: 'Lukrembo - Biscuit',
-      url: 'https://prof-memmo.github.io/prof-memmo-gestione-siti/shared/assets/audio/biscuit.mp3'
+      title: 'Aylex - Travelling',
+      url: 'https://prof-memmo.github.io/prof-memmo-gestione-siti/assets/Musica/Aylex%20-%20Travelling%20(freetouse.com).mp3'
     }
   ],
   currentIndex: 0,
